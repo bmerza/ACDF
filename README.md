@@ -29,7 +29,7 @@ The prototype currently includes:
 |---|---|
 | ![Benchmark and metrics](docs/screenshots/dashboard-04-benchmark.png) | ![Live progress with elapsed and ETA](docs/screenshots/dashboard-05-progress.png) |
 
-> Screenshot filenames were normalized for GitHub; captions are based on the dashboard areas they were captured from. If you want, I can retake/rename them after a visual pass.
+> Screenshot filenames were normalized for GitHub; captions are based on the dashboard areas they were captured from. 
 
 ## Quick start
 
