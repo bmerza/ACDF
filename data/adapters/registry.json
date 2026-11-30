@@ -1,0 +1,35 @@
+[
+  {
+    "id": "Expertpython_v2",
+    "domain": "Python",
+    "version": 2,
+    "status": "trained",
+    "created": "2026-11-29T19:52:00Z",
+    "hits": 38288,
+    "adapter": "/Users/bmerza/Downloads/ACDF/data/adapters/python_1795981929.safetensors",
+    "size_bytes": 23467948,
+    "source": "lora"
+  },
+  {
+    "id": "Expertlinuxkernel_v1",
+    "domain": "LinuxKernel",
+    "version": 1,
+    "status": "ready",
+    "created": "2026-11-29T19:52:00Z",
+    "hits": 0,
+    "adapter": null,
+    "size_bytes": 0,
+    "source": "seed"
+  },
+  {
+    "id": "Expertrust_v1",
+    "domain": "Rust",
+    "version": 1,
+    "status": "ready",
+    "created": "2026-11-29T19:52:00Z",
+    "hits": 1,
+    "adapter": null,
+    "size_bytes": 0,
+    "source": "seed"
+  }
+]

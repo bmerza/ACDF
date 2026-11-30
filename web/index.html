@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ACDF — Live Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> ACDF <small>Adaptive Cognitive Distillation Framework</small></div>
+    <div class="status">
+      <div class="pill"><span>Model</span><b id="st-model">—</b></div>
+      <div class="pill"><span>Device</span><b id="st-device">—</b></div>
+      <div class="pill"><span>Expert</span><b id="st-expert">—</b></div>
+      <div class="pill"><span>Memory</span><b id="st-memory">—</b></div>
+      <div class="pill"><span>Uptime</span><b id="st-uptime">—</b></div>
+      <div class="pill live"><span>SSE</span><b id="st-live">connecting</b></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel explorer-panel">
+      <div class="panel-head explorer-head">
+        <div>
+          <h2>Semantic Knowledge Explorer</h2>
+          <small id="index-meta">Model-derived index · loading…</small>
+        </div>
+        <div class="explorer-tools">
+          <div class="segmented" id="view-switch" aria-label="Explorer view">
+            <button data-view="tree" class="active">Tree</button>
+            <button data-view="graph">Graph</button>
+          </div>
+          <button id="index-rebuild-btn" class="ghost small" title="Recompute embeddings and clusters from the live corpus and corrections.">Rebuild index</button>
+        </div>
+      </div>
+      <div class="explorer-toolbar">
+        <input id="index-search" type="search" placeholder="Filter nodes by label, domain or text…" />
+      </div>
+      <nav id="node-breadcrumb" class="breadcrumb" aria-label="Node path"></nav>
+      <div class="explorer-body">
+        <div id="tree-view" class="tree-view" aria-label="Knowledge tree"></div>
+        <svg id="map" class="graph-view" viewBox="0 0 460 380" aria-label="Knowledge graph" hidden></svg>
+        <aside id="node-detail" class="node-detail" aria-label="Node details"></aside>
+      </div>
+      <div class="hint">Click a node to drill down. Open a document node to activate its domain expert.</div>
+    </section>
+
+    <section class="panel pipeline-panel">
+      <div class="panel-head"><h2>Specialization Pipeline</h2><small>live state</small></div>
+      <div id="pipeline" class="pipeline"></div>
+      <div class="controls">
+        <label for="domain">Domain</label>
+        <select id="domain"></select>
+        <button id="select-btn" class="ghost">Activate</button>
+      </div>
+    </section>
+
+    <section class="panel chat-panel">
+      <div class="panel-head">
+        <h2>Expert Runtime</h2>
+        <div id="modes" class="modes">
+          <button data-mode="Natural" class="active">Natural</button>
+          <button data-mode="Code">Code</button>
+          <button data-mode="AST">AST</button>
+          <button data-mode="Graph">Graph</button>
+        </div>
+      </div>
+      <div id="output" class="output"><span class="muted">Ask the active expert a question…</span></div>
+      <div class="prompt-row">
+        <input id="prompt" placeholder="Ask something in the selected domain…" />
+        <button id="send-btn">Send ▶</button>
+      </div>
+      <div class="correction">
+        <input id="correction" placeholder="Optional correction (self-improvement)…" />
+        <button id="correct-btn" class="ghost">Save correction</button>
+      </div>
+    </section>
+
+    <section class="panel registry-panel">
+      <div class="panel-head">
+        <h2>Expert Registry</h2>
+        <button id="compose-btn" class="ghost small">Compose selected</button>
+      </div>
+      <div id="registry" class="registry"></div>
+    </section>
+
+    <section class="panel metrics-panel">
+      <div class="panel-head">
+        <h2>Evaluation Metrics</h2>
+        <div class="controls">
+          <button id="eval-btn" class="ghost small">Run benchmark</button>
+          <button id="eval-stop-btn" class="ghost small" disabled>Stop benchmark</button>
+        </div>
+      </div>
+      <div id="metrics" class="metrics"></div>
+      <canvas id="spark" width="420" height="54"></canvas>
+    </section>
+
+    <section class="panel progress-panel">
+      <div class="panel-head">
+        <h2>Live Progress</h2>
+        <small id="progress-label">idle</small>
+      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      <div class="progress-meta">
+        <span id="progress-detail">—</span>
+        <b id="progress-percent">0%</b>
+      </div>
+      <div class="progress-timing">
+        <span id="progress-elapsed">elapsed —</span>
+        <span id="progress-eta">remaining —</span>
+      </div>
+    </section>
+
+    <section class="panel settings-panel">
+      <div class="panel-head">
+        <h2>Runtime Settings</h2>
+        <small>model, training and evaluation dataset</small>
+      </div>
+      <div class="settings-grid">
+        <label>Training profile<select id="set-profile"></select></label>
+        <label>Model<select id="set-model"></select></label>
+        <label>Device<select id="set-device"></select></label>
+        <label>Training dataset<select id="set-train-dataset"></select></label>
+        <label>Evaluation dataset<select id="set-eval-dataset"></select></label>
+        <label>Epochs<input id="set-epochs" type="number" min="0" max="20" step="1" /></label>
+        <label>Steps (optimizer)<input id="set-iters" type="number" min="1" max="20000" step="1" /></label>
+        <label>Micro batch<input id="set-batch-size" type="number" min="1" max="16" step="1" /></label>
+        <label>Grad accumulation<input id="set-grad-accum" type="number" min="1" max="16" step="1" /></label>
+        <label>Sequence (tokens)<input id="set-seq" type="number" min="64" max="1024" step="32" /></label>
+        <label>Learning rate<input id="set-lr" type="number" min="0.000001" max="0.001" step="0.000001" /></label>
+        <label>LoRA rank<input id="set-rank" type="number" min="4" max="128" step="4" /></label>
+        <label>LoRA alpha<input id="set-alpha" type="number" min="1" max="512" step="1" /></label>
+        <label>LoRA dropout<input id="set-dropout" type="number" min="0" max="0.3" step="0.01" /></label>
+        <label>Warmup ratio<input id="set-warmup" type="number" min="0" max="0.2" step="0.01" /></label>
+        <label>Eval every steps<input id="set-eval-every" type="number" min="10" max="1000" step="10" /></label>
+        <label>Temperature<input id="set-temp" type="number" min="0" max="1" step="0.05" /></label>
+        <label>Max tokens<input id="set-max-tokens" type="number" min="16" max="512" step="16" /></label>
+      </div>
+      <div class="controls">
+        <button id="apply-settings">Apply settings</button>
+        <span class="hint" id="train-plan">—</span>
+        <span class="hint" id="settings-hint">The “Python 38K” profile applies 2 epochs, effective batch 16, lr 2e-4, r64/alpha128, dropout 0.05, 3% warmup and validation every 200 steps. Changing model/rank/alpha rebuilds the index.</span>
+      </div>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="panel-head"><h2>Event Log</h2><small>snapshot + deltas over SSE</small></div>
+      <div id="log" class="log"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

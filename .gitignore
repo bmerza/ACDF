@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.venv/
+venv/
+data/models/
+data/datasets/
+data/evaluations/
+data/index/embeddings.npy
+data/index/index.json
+data/adapters/*.safetensors
+data/sessions/*.jsonl
+docs/.DS_Store
+screenshots/
+README.github.md

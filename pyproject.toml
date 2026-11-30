@@ -1,0 +1,23 @@
+[project]
+name = "acdf"
+version = "0.1.0"
+description = "Adaptive Cognitive Distillation Framework — prototip local pe Apple Silicon"
+requires-python = ">=3.11"
+dependencies = [
+  "mlx>=0.30",
+  "mlx-lm>=0.30",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+]
+
+[project.scripts]
+acdf = "acdf.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
